@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="office.css">
+</head>
+<body>
+<div class="sidebar">
+<header><img src="logo.jpg" alt=""></header>
+ <nav>
+  <ul>
+   <li><a href="#" id="link1">Booking</a></li>
+   <li><a href="#" id="link2">Pending</a></li>
+   <li><a href="#" id="link3">Done</a></li>
+   <li><a href="#" id="link5">Denied</a></li>
+   <li><a href="#" id="link4">AI Analysis</a></li>
+  </ul>
+ </nav>
+   <a href="#" id="logoutBtn" class="logout-btn">Logout</a>
+</div>
+   <section id="page1" class="page">
+       <h1>Booking</h1>
+       <div id="display-page1"></div>
+   </section>
+
+   <section id="page2" class="page">
+       <h1>Pending</h1>
+       <div id="display-page2"></div>
+   </section>
+
+   <section id="page3" class="page">
+       <h1>Done</h1>
+       <div id="display-page3"></div>
+   </section>
+
+   <section id="page5" class="page">
+       <h1>Denied</h1>
+       <div id="display-page5"></div>
+   </section>
+
+   <section id="page4" class="page">
+       <h1>AI Data Analysis</h1>
+       <div id="display-page4"></div>
+   </section>
+   <script type="module">
+       // Import Firebase functions
+       import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+       import { getDatabase, ref, onValue, update, remove, serverTimestamp, get } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+       // Firebase configuration
+       const firebaseConfig = {
+           apiKey: "AIzaSyBDOzQ-uyi640PpJ2InQ4lLEMX6Ee4GiBU",
+           authDomain: "storage-1a013.firebaseapp.com",
+           databaseURL: "https://storage-1a013-default-rtdb.firebaseio.com",
+           projectId: "storage-1a013",
+           storageBucket: "storage-1a013.firebasestorage.app",
+           messagingSenderId: "289053839559",
+           appId: "1:289053839559:web:2be9c45158034592c96ee2",
+           measurementId: "G-B4VBR4WBG8"
+       };
+       // Initialize Firebase
+       const app = initializeApp(firebaseConfig);
+       const database = getDatabase(app);
+       // Make database available globally for office.js
+       window.database = database;
+
+       // Price list for services (updated to match booking.html exactly)
+       const servicePrices = {
+           "Basic Facial": 349,
+           "Diamond Peel": 499,
+           "Whitening Facial": 499,
+           "Pico Laser": 1299,
+           "Acne Treatment": 799,
+           "Anti Aging": 599,
+           "Hydra Facial 6 in 1": 1899,
+           "Vampire Facial": 2499,
+           "(RF) Skin Tightening": 499,
+           "Arms With Meso": 1999,
+           "Hikari": 2499,
+           "Cinderrella": 2799,
+           "Luster": 1249,
+           "Skinny White": 1149,
+           "Diamond Pro": 499,
+           "Pure Gold": 399,
+           "Aqua Skin": 299,
+           "Shira Yuki": 599,
+           "Aqua Diamond": 499,
+           "Vitamin C": 49,
+           "Luchini": 299,
+           "L Cartine": 349,
+           "Collagen": 349,
+           "Manicure": 99,
+           "Pedicure": 109,
+           "Premium Manicure": 129,
+           "Premium Pedicure": 149,
+           "Gel Manicure": 349,
+           "Gel Pedicure": 399,
+           "Soft Gel": 699,
+           "Poly Gel": 999,
+           "Ear Candling": 199,
+           "Hand Spa": 199,
+           "Hand Paraffin": 199,
+           "Foot Paraffin": 229,
+           "Classic Foot Spa": 249,
+           "Magic Jelly Foot Spa": 299,
+           "Premium Foot Spa": 349,
+           "Luxury Foot Spa": 449,
+           "Head Spa & Half Body Massage (30mins)": 799,
+           "Head Spa & Whole Body Massage (1hr)": 999,
+           "Head Spa with Half Body Massage & Basic Facial": 1099,
+           "Head Spa with Whole Body Massage & Basic Facial": 1299,
+           "Swedish Massage": 449,
+           "Swedish & Stretching Combination Massage": 499,
+           "Underarm Waxing": 199,
+           "Legs Waxing": 549,
+           "Arm Waxing": 349,
+           "Polygel + Classic Pedicure": 1099,
+           "Polygel + Classic Pedicure + Foot Spa": 1369,
+           "Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage": 1599,
+           "Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift": 1849
+       };
+
+function showPage(pageId) {
+   document.querySelectorAll('.page').forEach(page => page.style.display = 'none');
+   document.getElementById(pageId).style.display = 'block';
+}
+
+document.getElementById('link1').addEventListener('click', function(event) {
+   event.preventDefault();
+   showPage('page1');
+   displayBookings('booking', 'page1');
+});
+
+document.getElementById('link2').addEventListener('click', function(event) {
+   event.preventDefault();
+   showPage('page2');
+   displayBookings('pending', 'page2');
+});
+
+document.getElementById('link3').addEventListener('click', function(event) {
+   event.preventDefault();
+   showPage('page3');
+   displayBookings('done', 'page3');
+});
+
+document.getElementById('link5').addEventListener('click', function(event) {
+   event.preventDefault();
+   showPage('page5');
+   displayBookings('denied', 'page5');
+});
+
+document.getElementById('link4').addEventListener('click', function(event) {
+   event.preventDefault();
+   showPage('page4');
+   displayAnalysis('page4');
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+   // Load all bookings on page load
+   displayBookings('booking', 'page1');
+   displayBookings('pending', 'page2');
+   displayBookings('done', 'page3');
+   displayBookings('denied', 'page5');
+   displayAnalysis('page4'); // Load AI Analysis on page load
+   // Show Booking by default
+   showPage('page1');
+});
+
+function displayBookings(phase, pageId) {
+   const bookingsRef = ref(window.database, 'bookings');
+   onValue(bookingsRef, (snapshot) => {
+       const data = snapshot.val();
+       console.log('Fetched bookings data:', data); // Debug log
+       let filteredBookings = [];
+       if (data) {
+           Object.keys(data).forEach(key => {
+               const booking = data[key];
+               if (phase === 'denied') {
+                   if (booking.phase === 'done' && booking.status === 'denied') {
+                       filteredBookings.push({ ...booking, firebaseKey: key });
+                   }
+               } else if (booking.phase === phase) {
+                   filteredBookings.push({ ...booking, firebaseKey: key });
+               }
+           });
+       }
+       
+       let content = `<h2>${phase.charAt(0).toUpperCase() + phase.slice(1)} Bookings</h2>`;
+       if (filteredBookings.length === 0) {
+           content += '<p>No bookings in this phase.</p>';
+       } else {
+           filteredBookings.forEach(booking => {
+               let total = 0;
+               let servicesWithPrices = booking.services.map(service => {
+                   const price = servicePrices[service] || 0;
+                   total += price;
+                   return `${service} - ₱${price}`;
+               }).join('<br>');
+               content += `
+                   <div class="booking-item" data-id="${booking.id}" data-firebase-key="${booking.firebaseKey}">
+                       <p><strong>Name:</strong> ${booking.name}</p>
+                       <p><strong>Services:</strong><br>${servicesWithPrices}</p>
+                       <p><strong>Total Price:</strong> ₱${total}</p>
+                       <p><strong>Phase:</strong> ${booking.phase}</p>
+                       <p><strong>Date:</strong> ${booking.date}</p>
+                       <p><strong>Message:</strong> ${booking.message}</p>
+                       ${booking.status ? `<p><strong>Status:</strong> ${booking.status}</p>` : ''}
+                       ${phase === 'done' && booking.completedAt ? `<p><strong>Completed At:</strong> ${new Date(booking.completedAt).toLocaleString()}</p>` : ''}
+                       ${phase === 'booking' ? `
+                           <button class="accept-btn">Accept</button>
+                           <button class="deny-btn">Deny</button>
+                       ` : phase === 'pending' ? `
+                           <button class="move-btn" data-phase="done">Move to Done</button>
+                       ` : phase === 'done' ? `
+                           <button class="delete-btn">Delete</button>
+                       ` : ''}
+                   </div>
+               `;
+           });
+       }
+       
+       const displayElement = document.getElementById('display-' + pageId);
+       if (displayElement) {
+           displayElement.innerHTML = content;
+           console.log('Displayed content for', pageId, content); // Debug log
+       } else {
+           console.error('Display element not found for', pageId); // Debug log
+       }
+   });
+}
+
+function displayAnalysis(pageId) {
+   const bookingsRef = ref(window.database, 'bookings');
+   const analysisRef = ref(window.database, 'analysis');
+
+   onValue(bookingsRef, (snapshot) => {
+       const bookingData = snapshot.val();
+       let allBookings = [];
+       if (bookingData) {
+           Object.keys(bookingData).forEach(key => {
+               allBookings.push(bookingData[key]);
+           });
+       }
+
+       // AI Data Analysis Calculations
+       let totalBookings = allBookings.length;
+       let totalRevenue = 0;
+       let phaseCounts = { booking: 0, pending: 0, done: 0 };
+       let serviceCounts = {};
+       let monthlyRevenue = {};
+       let deniedBookings = 0;
+
+       allBookings.forEach(booking => {
+           // Count phases
+           phaseCounts[booking.phase] = (phaseCounts[booking.phase] || 0) + 1;
+
+           // Count denied bookings
+           if (booking.status === 'denied') {
+               deniedBookings++;
+           }
+
+           // Calculate revenue only for non-denied bookings
+           if (booking.status !== 'denied') {
+               let bookingTotal = 0;
+               booking.services.forEach(service => {
+                   const price = servicePrices[service] || 0;
+                   bookingTotal += price;
+                   serviceCounts[service] = (serviceCounts[service] || 0) + 1;
+               });
+               totalRevenue += bookingTotal;
+
+               // Monthly revenue (assuming date is in YYYY-MM-DD format)
+               if (booking.date) {
+                   const month = booking.date.substring(0, 7); // YYYY-MM
+                   monthlyRevenue[month] = (monthlyRevenue[month] || 0) + bookingTotal;
+               }
+           } else {
+               // Still count services for popularity, even if denied
+               booking.services.forEach(service => {
+                   serviceCounts[service] = (serviceCounts[service] || 0) + 1;
+               });
+           }
+       });
+
+       // Find most popular service
+       let popularService = Object.keys(serviceCounts).reduce((a, b) => serviceCounts[a] > serviceCounts[b] ? a : b, '');
+
+       // Find peak month
+       let peakMonth = Object.keys(monthlyRevenue).reduce((a, b) => monthlyRevenue[a] > monthlyRevenue[b] ? a : b, '');
+
+       // Generate AI Suggestions
+       let suggestions = [];
+       if (phaseCounts.pending > phaseCounts.done) {
+           suggestions.push("Consider streamlining your service process to reduce pending bookings and improve customer satisfaction.");
+       }
+       if (deniedBookings > totalBookings * 0.1) {
+           suggestions.push("High denial rate detected. Review booking criteria or staff availability to minimize cancellations.");
+       }
+       if (popularService) {
+           suggestions.push(`Promote ${popularService} more aggressively through marketing campaigns to capitalize on its popularity.`);
+       }
+       if (peakMonth) {
+           suggestions.push(`Prepare for increased demand in ${peakMonth} by scheduling extra staff or extending hours.`);
+       }
+       if (totalRevenue < 10000) {
+           suggestions.push("Revenue is below average. Consider offering discounts or bundles to attract more customers.");
+       } else {
+           suggestions.push("Revenue is strong. Invest in premium services or expand your service offerings.");
+       }
+       if (Object.keys(monthlyRevenue).length > 1) {
+           const months = Object.keys(monthlyRevenue).sort();
+           const lastMonth = months[months.length - 1];
+           const prevMonth = months[months.length - 2];
+           if (monthlyRevenue[lastMonth] < monthlyRevenue[prevMonth]) {
+               suggestions.push("Revenue is declining. Launch targeted promotions or loyalty programs to boost sales.");
+           }
+       }
+
+       // Save analysis data to Firebase
+       update(analysisRef, {
+           totalBookings,
+           totalRevenue,
+           phaseCounts,
+           serviceCounts,
+           monthlyRevenue,
+           popularService,
+           peakMonth,
+           deniedBookings,
+           suggestions,
+           lastUpdated: serverTimestamp()
+       });
+
+       let content = `
+           <h2>AI-Powered Data Analysis</h2>
+           <div class="analysis-grid">
+               <div class="analysis-card">
+                   <h3>Total Bookings</h3>
+                   <p>${totalBookings}</p>
+               </div>
+               <div class="analysis-card">
+                   <h3>Total Revenue</h3>
+                   <p>₱${totalRevenue.toLocaleString()}</p>
+               </div>
+               <div class="analysis-card">
+                   <h3>Bookings by Phase</h3>
+                   <p>Booking: ${phaseCounts.booking}</p>
+                   <p>Pending: ${phaseCounts.pending}</p>
+                   <p>Done: ${phaseCounts.done}</p>
+               </div>
+               <div class="analysis-card">
+                   <h3>Most Popular Service</h3>
+                   <p>${popularService || 'N/A'}</p>
+               </div>
+               <div class="analysis-card">
+                   <h3>Peak Revenue Month</h3>
+                   <p>${peakMonth || 'N/A'}</p>
+               </div>
+               <div class="analysis-card">
+                   <h3>Monthly Revenue Breakdown</h3>
+                   <ul>
+                       ${Object.entries(monthlyRevenue).map(([month, rev]) => `<li>${month}: ₱${rev.toLocaleString()}</li>`).join('')}
+                   </ul>
+               </div>
+           </div>
+           <div class="ai-insights">
+               <h3>AI Insights</h3>
+               <p>Based on current data, the salon is performing well with a total revenue of ₱${totalRevenue.toLocaleString()}. The most popular service is ${popularService}, suggesting a focus on this area. Peak revenue was in ${peakMonth}, indicating seasonal trends.</p>
+           </div>
+           <div class="ai-suggestions">
+               <h3>AI Suggestions for the Store</h3>
+               <ul>
+                   ${suggestions.map(suggestion => `<li>${suggestion}</li>`).join('')}
+               </ul>
+           </div>
+           <p><small>Last updated: ${new Date().toLocaleString()}</small></p>
+       `;
+
+       const displayElement = document.getElementById('display-' + pageId);
+       if (displayElement) {
+           displayElement.innerHTML = content;
+       }
+   });
+}
+
+// Function to handle accept or deny actions
+function handleBookingAction(action, firebaseKey) {
+   const bookingRef = ref(window.database, 'bookings/' + firebaseKey);
+   if (action === 'accept') {
+       update(bookingRef, { phase: 'pending', status: 'accepted' });
+   } else if (action === 'deny') {
+       update(bookingRef, { phase: 'done', status: 'denied', completedAt: serverTimestamp() });
+   }
+}
+
+// Function to handle move action
+function handleMoveAction(firebaseKey, newPhase) {
+   const bookingRef = ref(window.database, 'bookings/' + firebaseKey);
+   if (newPhase === 'done') {
+       update(bookingRef, { phase: newPhase, completedAt: serverTimestamp() });
+   } else {
+       update(bookingRef, { phase: newPhase });
+   }
+}
+
+// Function to handle delete action
+function handleDeleteAction(firebaseKey) {
+   const bookingRef = ref(window.database, 'bookings/' + firebaseKey);
+   remove(bookingRef);
+}
+
+document.addEventListener('click', function(event) {
+   const firebaseKey = event.target.parentElement.getAttribute('data-firebase-key');
+   if (event.target.classList.contains('accept-btn')) {
+       handleBookingAction('accept', firebaseKey);
+   } else if (event.target.classList.contains('deny-btn')) {
+       handleBookingAction('deny', firebaseKey);
+   } else if (event.target.classList.contains('move-btn')) {
+       const newPhase = event.target.getAttribute('data-phase');
+       handleMoveAction(firebaseKey, newPhase);
+   } else if (event.target.classList.contains('delete-btn')) {
+       handleDeleteAction(firebaseKey);
+   }
+});
+
+// Logout functionality - removes remember me auto-login data from localStorage
+const logoutBtn = document.getElementById("logoutBtn");
+if (logoutBtn) {
+   logoutBtn.addEventListener("click", (event) => {
+       event.preventDefault();
+       // Remove remember me flag and credentials from localStorage to disable auto-login
+       localStorage.removeItem("rememberMe");
+       localStorage.removeItem("email");
+       localStorage.removeItem("password");
+       window.location.href = "index.html";
+   });
+}
+
+   </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation - Pink Beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Fjalla+One&family=Mogra&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f5f5 0%, #cccccc 50%, #999999 100%); /* Gray gradient */
+        color: #333; /* Dark gray text */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.2;
+        z-index: -1;
+    }
+
+    .confirmation-container {
+        background: #fff; /* White */
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); /* Black shadow */
+        padding: 40px;
+        max-width: 550px;
+        width: 100%;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid #ccc; /* Light gray border */
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #000; /* Black */
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        position: relative;
+        font-family: 'Fjalla One', sans-serif;
+    }
+
+    h1::after {
+        position: absolute;
+        top: -10px;
+        right: -30px;
+        font-size: 1.5rem;
+        color: #666; /* Medium gray */
+    }
+
+    .booking-details {
+        background: #f5f5f5; /* Light gray */
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        text-align: left;
+        border-left: 5px solid #000; /* Black accent */
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        max-height: 400px; /* Limit height for scrollability */
+        overflow-y: auto; /* Add vertical scrollbar when content exceeds height */
+        scrollbar-width: thin; /* Thin scrollbar for Firefox */
+        scrollbar-color: #ccc #f5f5f5; /* Custom scrollbar colors */
+    }
+
+    /* Custom scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+    .booking-details::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .booking-details::-webkit-scrollbar-track {
+        background: #f5f5f5;
+        border-radius: 10px;
+    }
+
+    .booking-details::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 10px;
+    }
+
+    .booking-details::-webkit-scrollbar-thumb:hover {
+        background: #999;
+    }
+    
+    .booking-details h2 {
+        color: #000; /* Black */
+        margin-bottom: 15px;
+        font-size: 1.8rem;
+        font-family: 'Fjalla One', sans-serif;
+    }
+    
+    .booking-details p {
+        margin: 12px 0;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: #666; /* Medium gray */
+    }
+
+    .booking-details strong {
+        color: #000; /* Black */
+        font-weight: 600;
+    }
+
+    .booking-details ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .booking-details li {
+        background: #fff; /* White */
+        margin: 5px 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border-left: 3px solid #000; /* Black */
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        color: #333; /* Dark gray */
+    }
+
+    p a {
+        color: #fff; /* White */
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        display: inline-block;
+        padding: 10px 20px;
+        background: #000; /* Black */
+        border-radius: 25px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        font-family: 'Fjalla One', sans-serif;
+    }
+    
+    p a:hover {
+        background: #333; /* Dark gray */
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        text-decoration: none;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        .confirmation-container {
+            padding: 25px;
+            margin: 10px;
+        }
+        h1 {
+            font-size: 2.5rem;
+        }
+        .booking-details {
+            padding: 20px;
+            max-height: 300px; /* Smaller max-height on mobile */
+        }
+        .booking-details h2 {
+            font-size: 1.5rem;
+        }
+        .booking-details p {
+            font-size: 1.1rem;
+        }
+        p a {
+            font-size: 1.1rem;
+            padding: 8px 16px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <h1>Booking Confirmed!</h1>
+        <div class="booking-details" id="bookingDetails">
+            <!-- Content will be loaded here -->
+        </div>
+        <p><a href="booking.html">Book Another Appointment</a></p>
+    </div>
+<script type="module">
+    // Import Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDOzQ-uyi640PpJ2InQ4lLEMX6Ee4GiBU",
+        authDomain: "storage-1a013.firebaseapp.com",
+        databaseURL: "https://storage-1a013-default-rtdb.firebaseio.com",
+        projectId: "storage-1a013",
+        storageBucket: "storage-1a013.firebasestorage.app",
+        messagingSenderId: "289053839559",
+        appId: "1:289053839559:web:2be9c45158034592c96ee2",
+        measurementId: "G-B4VBR4WBG8"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+
+    // Price list for services
+    const servicePrices = {
+        "Basic Facial": 349,
+        "Diamond Peel": 499,
+        "Whitening Facial": 499,
+        "Pico Laser": 1299,
+        "Acne Treatment": 799,
+        "Anti Aging": 599,
+        "Hydra Facial 6 in 1": 1899,
+        "Vampire Facial": 2499,
+        "(RF) Skin Tightening": 499,
+        "Arms With Meso": 1999,
+        "Hikari": 2499,
+        "Cinderrella": 2799,
+        "Luster": 1249,
+        "Skinny White": 1149,
+        "Diamond Pro": 499,
+        "Pure Gold": 399,
+        "Aqua Skin": 299,
+        "Shira Yuki": 599,
+        "Aqua Diamond": 499,
+        "Vitamin C": 49,
+        "Luchini": 299,
+        "L Cartine": 349,
+        "Collagen": 349,
+        "Manicure": 99,
+        "Pedicure": 109,
+        "Premium Manicure": 129,
+        "Premium Pedicure": 149,
+        "Gel Manicure": 349,
+        "Gel Pedicure": 399,
+        "Soft Gel": 699,
+        "Poly Gel": 999,
+        "Ear Candling": 199,
+        "Hand Spa": 199,
+        "Hand Paraffin": 199,
+        "Foot Paraffin": 229,
+        "Classic Foot Spa": 249,
+        "Magic Jelly Foot Spa": 299,
+        "Premium Foot Spa": 349,
+        "Luxury Foot Spa": 449,
+        "Head Spa & Half Body Massage": 799,
+        "Head Spa & Whole Body Massage": 999,
+        "Head Spa with Half Body Massage & Basic Facial": 1099,
+        "Head Spa with Whole Body Massage & Basic Facial": 1299,
+        "Swedish Massage": 449,
+        "Swedish & Stretching Combination Massage": 499,
+        "Underarm Waxing": 199,
+        "Legs Waxing": 549,
+        "Arm Waxing": 349,
+        "Polygel + Classic Pedicure": 1099,
+        "Polygel + Classic Pedicure + Foot Spa": 1369,
+        "Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage": 1599,
+        "Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift": 1849
+    };
+
+    function loadBooking() {
+        const bookingDetails = document.getElementById('bookingDetails');
+        bookingDetails.innerHTML = '<p>Loading booking details...</p>'; // Add loading state
+
+        // Get the booking ID from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookingId = urlParams.get('id');
+        
+        if (bookingId) {
+            // Fetch the booking from Firebase
+            const bookingRef = ref(database, 'bookings/' + bookingId);
+            get(bookingRef).then((snapshot) => {
+                if (snapshot.exists()) {
+                    const booking = snapshot.val();
+                    let total = 0;
+                    let servicesWithPrices = booking.services.map(service => {
+                        const price = servicePrices[service] || 0;
+                        total += price;
+                        return `${service} - ₱${price}`;
+                    }).join('<br>');
+                    bookingDetails.innerHTML = `
+                        <h2>Thank you, ${booking.name}!</h2>
+                        <p><strong>Email:</strong> ${booking.email}</p>
+                        <p><strong>Phone Number:</strong> ${booking.phone}</p>
+                        <p><strong>Services Booked:</strong></p>
+                        <ul>
+                            ${booking.services.map(service => `<li>${service}</li>`).join('')}
+                        </ul>
+                        <p><strong>Total Price:</strong> ₱${total}</p>
+                        <p><strong>Preferred Date:</strong> ${booking.date}</p>
+                        <p><strong>Phase:</strong> ${booking.phase}</p>
+                        <p><strong>Additional Message:</strong> ${booking.message || 'None'}</p>
+                    `;
+                } else {
+                    bookingDetails.innerHTML = '<p>Booking not found. Please try again.</p>';
+                }
+            }).catch((error) => {
+                console.error('Error fetching booking:', error);
+                bookingDetails.innerHTML = '<p>Error loading booking. Please try again.</p>';
+            });
+        } else {
+            bookingDetails.innerHTML = '<p>No booking ID provided. Please go back and submit the form.</p>';
+        }
+    }
+    
+    window.addEventListener('load', loadBooking);
+</script>
+</body>
+</html>

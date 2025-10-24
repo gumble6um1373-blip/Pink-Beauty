@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Fjalla+One&family=Mogra&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Pink Beauty</h1>
+        <nav class="navigation">
+            <a href="index.html">Back</a>
+        </nav>
+    </header>
+    <div class="main-wrapper">
+        <div class="booking-container">
+            <h1>Book Your Appointment</h1>
+            <form id="bookingForm">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" required>
+                <label>Service Categories:</label>
+
+                <div class="categories">
+                    <button type="button" class="category-btn" data-category="facial">Facial</button>
+                    <button type="button" class="category-btn" data-category="gluta">Gluta</button>
+                    <button type="button" class="category-btn" data-category="nails">Nails</button>
+                    <button type="button" class="category-btn" data-category="spa">Spa</button>
+                    <button type="button" class="category-btn" data-category="massage">Massage</button>
+                    <button type="button" class="category-btn" data-category="waxing">Waxing</button>
+                    <button type="button" class="category-btn" data-category="polygel">Polygel</button>
+                </div>
+
+                <div class="service-category" id="facial">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Basic Facial">
+                            <span class="checkmark"></span>
+                            Basic Facial
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Whitening Facial">
+                            <span class="checkmark"></span>
+                            Whitening Facial
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Pico Laser">
+                            <span class="checkmark"></span>
+                            Pico Laser
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Acne Treatment">
+                            <span class="checkmark"></span>
+                            Acne Treatment
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Hydra Facial 6 in 1">
+                            <span class="checkmark"></span>
+                            Hydra Facial 6 in 1
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Vampire Facial">
+                            <span class="checkmark"></span>
+                            Vampire Facial
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="(RF) Skin Tightening">
+                            <span class="checkmark"></span>
+                            (RF) Skin Tightening
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Arms With Meso">
+                            <span class="checkmark"></span>
+                            Arms With Meso
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="gluta">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Hikari">
+                            <span class="checkmark"></span>
+                            Hikari
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Cinderrella">
+                            <span class="checkmark"></span>
+                            Cinderrella
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Luster">
+                            <span class="checkmark"></span>
+                            Luster
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Skinny White">
+                            <span class="checkmark"></span>
+                            Skinny White
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Diamond Pro">
+                            <span class="checkmark"></span>
+                            Diamond Pro
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Pure Gold">
+                            <span class="checkmark"></span>
+                            Pure Gold
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Aqua Skin">
+                            <span class="checkmark"></span>
+                            Aqua Skin
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Shira Yuki">
+                            <span class="checkmark"></span>
+                            Shira Yuki
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Aqua Diamond">
+                            <span class="checkmark"></span>
+                            Aqua Diamond
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Arms With Meso">
+                            <span class="checkmark"></span>
+                            Arms With Meso
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Vitamin C">
+                            <span class="checkmark"></span>
+                            Vitamin C
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Luchini">
+                            <span class="checkmark"></span>
+                            Luchini
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="L Cartine">
+                            <span class="checkmark"></span>
+                            L Cartine
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Collagen">
+                            <span class="checkmark"></span>
+                            Collagen
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="nails">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Manicure">
+                            <span class="checkmark"></span>
+                            Manicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Pedicure">
+                            <span class="checkmark"></span>
+                            Pedicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Premium Manicure">
+                            <span class="checkmark"></span>
+                            Premium Manicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Premium Pedicure">
+                            <span class="checkmark"></span>
+                            Premium Pedicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Gel Manicure">
+                            <span class="checkmark"></span>
+                            Gel Manicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Gel Pedicure">
+                            <span class="checkmark"></span>
+                            Gel Pedicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Soft Gel">
+                            <span class="checkmark"></span>
+                            Soft Gel
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Poly Gel">
+                            <span class="checkmark"></span>
+                            Poly Gel
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="spa">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Ear Candling">
+                            <span class="checkmark"></span>
+                            Ear Candling
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Hand Spa">
+                            <span class="checkmark"></span>
+                            Hand Spa
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Hand Paraffin">
+                            <span class="checkmark"></span>
+                            Hand Paraffin
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Foot Paraffin">
+                            <span class="checkmark"></span>
+                            Foot Paraffin
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Classic Foot Spa">
+                            <span class="checkmark"></span>
+                            Classic Foot Spa
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Magic Jelly Foot Spa">
+                            <span class="checkmark"></span>
+                            Magic Jelly Foot Spa
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Premium Foot Spa">
+                            <span class="checkmark"></span>
+                            Premium Foot Spa
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Luxury Foot Spa">
+                            <span class="checkmark"></span>
+                            Luxury Foot Spa
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="massage">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Head Spa & Half Body Massage (30mins)">
+                            <span class="checkmark"></span>
+                            Head Spa & Half Body Massage (30mins)
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Head Spa & Whole Body Massage (1hr)">
+                            <span class="checkmark"></span>
+                            Head Spa & Whole Body Massage (1hr)
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Head Spa with Half Body Massage & Basic Facial">
+                            <span class="checkmark"></span>
+                            Head Spa with Half Body Massage & Basic Facial
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Head Spa with Whole Body Massage & Basic Facial">
+                            <span class="checkmark"></span>
+                            Head Spa with Whole Body Massage & Basic Facial
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Swedish Massage">
+                            <span class="checkmark"></span>
+                            Swedish Massage
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Swedish & Stretching Combination Massage">
+                            <span class="checkmark"></span>
+                            Swedish & Stretching Combination Massage
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="waxing">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Underarm Waxing">
+                            <span class="checkmark"></span>
+                            Underarm Waxing
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Legs Waxing">
+                            <span class="checkmark"></span>
+                            Legs Waxing
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Arm Waxing">
+                            <span class="checkmark"></span>
+                            Arm Waxing
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-category" id="polygel">
+                    <label>Services:</label>
+                    <div class="service-checkboxes">
+                        <label>
+                            <input type="checkbox" name="service" value="Polygel + Classic Pedicure">
+                            <span class="checkmark"></span>
+                            Polygel + Classic Pedicure
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Polygel + Classic Pedicure + Foot Spa">
+                            <span class="checkmark"></span>
+                            Polygel + Classic Pedicure + Foot Spa
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage">
+                            <span class="checkmark"></span>
+                            Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage
+                        </label>
+                        <label>
+                            <input type="checkbox" name="service" value="Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift">
+                            <span class="checkmark"></span>
+                            Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift
+                        </label>
+                    </div>
+                </div>
+
+                <label for="date">Preferred Date:</label>
+                <input type="date" id="date" required>
+
+                <label for="message">Additional Message:</label>
+                <textarea id="message" rows="4"></textarea>
+
+                <!-- Total Amount Display -->
+                <div id="totalAmount" style="font-size: 18px; font-weight: bold; margin-top: 10px;">Total: ₱0</div>
+
+                <button type="submit">Submit Booking</button>
+            </form>
+        </div>
+        <div class="brochure-container">
+            <div class="brochure-page" id="page1">
+                <h1>Brochure</h1>
+                <p>Reminder: The Store Opens at 10:00am until 10:00pm Monday - Saturday only.<br>The email notification will be you receipt.</p>
+                <h2>Facial Services</h2>
+                <ul>
+                    <li>Basic Facial - ₱349</li>
+                    <li>Whitening Facial - ₱499</li>
+                    <li>Pico Laser - ₱1299</li>
+                    <li>Acne Treatment - ₱799</li>
+                    <li>Hydra Facial 6 in 1 - ₱1899</li>
+                    <li>Vampire Facial - ₱2499</li>
+                    <li>(RF) Skin Tightening - ₱499</li>
+                    <li>Arms With Meso - ₱1999</li>
+                </ul>
+                <h2>Gluta Services</h2>
+                <ul>
+                    <li>Hikari - ₱2499</li>
+                    <li>Cinderrella - ₱2799</li>
+                    <li>Luster - ₱1249</li>
+                    <li>Skinny White - ₱1149</li>
+                    <li>Diamond Pro - ₱499</li>
+                    <li>Pure Gold - ₱399</li>
+                    <li>Aqua Skin - ₱299</li>
+                    <li>Shira Yuki - ₱599</li>
+                    <li>Aqua Diamond - ₱499</li>
+                    <li>Arms With Meso - ₱1999</li>
+                    <li>Vitamin C - ₱49</li>
+                    <li>Luchini - ₱299</li>
+                    <li>L Cartine - ₱349</li>
+                    <li>Collagen - ₱349</li>
+                </ul>
+                <h2>Nail Services</h2>
+                <ul>
+                    <li>Manicure - ₱99</li>
+                    <li>Pedicure - ₱109</li>
+                    <li>Premium Manicure - ₱129</li>
+                    <li>Premium Pedicure - ₱149</li>
+                    <li>Gel Manicure - ₱349</li>
+                    <li>Gel Pedicure - ₱399</li>
+                    <li>Soft Gel - ₱699</li>
+                    <li>Poly Gel - ₱999</li>
+                </ul>
+                <h2>Spa Services</h2>
+                <ul>
+                    <li>Ear Candling - ₱199</li>
+                    <li>Hand Spa - ₱199</li>
+                    <li>Hand Paraffin - ₱199</li>
+                    <li>Foot Paraffin - ₱229</li>
+                    <li>Classic Foot Spa - ₱249</li>
+                    <li>Magic Jelly Foot Spa - ₱299</li>
+                    <li>Premium Foot Spa - ₱349</li>
+                    <li>Luxury Foot Spa - ₱449</li>
+                </ul>
+                <h2>Massage Services</h2>
+                <ul>
+                    <li>Head Spa & Half Body Massage (30mins) - ₱799</li>
+                    <li>Head Spa & Whole Body Massage (1hr) - ₱999</li>
+                    <li>Head Spa with Half Body Massage & Basic Facial - ₱1099</li>
+                    <li>Head Spa with Whole Body Massage & Basic Facial - ₱1299</li>
+                    <li>Swedish Massage - ₱449</li>
+                    <li>Swedish & Stretching Combination Massage - ₱499</li>
+                </ul>
+                <h2>Waxing Services</h2>
+                <ul>
+                    <li>Underarm Waxing - ₱199</li>
+                    <li>Legs Waxing - ₱549</li>
+                    <li>Arm Waxing - ₱349</li>
+                </ul>
+                <h2>Polygel Services</h2>
+                <ul>
+                    <li>Polygel + Classic Pedicure - ₱1099</li>
+                    <li>Polygel + Classic Pedicure + Foot Spa - ₱1369</li>
+                    <li>Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage - ₱1599</li>
+                    <li>Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift - ₱1849</li>
+                </ul>
+                <h2>Why Choose Us?</h2>
+                <p>Premium products, personalized care, and a serene atmosphere. Book now and glow!</p>
+                <p>Contact: medelianedvtalain@gmail.com</p>
+                <p>+63 961 4205846</p>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "ypdnIVaBQaN7zgj02",
+      });
+   })();
+</script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-analytics.js";
+    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js"; 
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDOzQ-uyi640PpJ2InQ4lLEMX6Ee4GiBU",
+        authDomain: "storage-1a013.firebaseapp.com",
+        databaseURL: "https://storage-1a013-default-rtdb.firebaseio.com",
+        projectId: "storage-1a013",
+        storageBucket: "storage-1a013.firebasestorage.app",
+        messagingSenderId: "289053839559",
+        appId: "1:289053839559:web:2be9c45158034592c96ee2",
+        measurementId: "G-B4VBR4WBG8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const database = getDatabase(app);
+
+    const servicePrices = {
+        "Basic Facial": 349,
+        "Whitening Facial": 499,
+        "Pico Laser": 1299,
+        "Acne Treatment": 799,
+        "Hydra Facial 6 in 1": 1899,
+        "Vampire Facial": 2499,
+        "(RF) Skin Tightening": 499,
+        "Arms With Meso": 1999,
+        "Hikari": 2499,
+        "Cinderrella": 2799,
+        "Luster": 1249,
+        "Skinny White": 1149,
+        "Diamond Pro": 499,
+        "Pure Gold": 399,
+        "Aqua Skin": 299,
+        "Shira Yuki": 599,
+        "Aqua Diamond": 499,
+        "Vitamin C": 49,
+        "Luchini": 299,
+        "L Cartine": 349,
+        "Collagen": 349,
+        "Manicure": 99,
+        "Pedicure": 109,
+        "Premium Manicure": 129,
+        "Premium Pedicure": 149,
+        "Gel Manicure": 349,
+        "Gel Pedicure": 399,
+        "Soft Gel": 699,
+        "Poly Gel": 999,
+        "Ear Candling": 199,
+        "Hand Spa": 199,
+        "Hand Paraffin": 199,
+        "Foot Paraffin": 229,
+        "Classic Foot Spa": 249,
+        "Magic Jelly Foot Spa": 299,
+        "Premium Foot Spa": 349,
+        "Luxury Foot Spa": 449,
+        "Head Spa & Half Body Massage (30mins)": 799,
+        "Head Spa & Whole Body Massage (1hr)": 999,
+        "Head Spa with Half Body Massage & Basic Facial": 1099,
+        "Head Spa with Whole Body Massage & Basic Facial": 1299,
+        "Swedish Massage": 449,
+        "Swedish & Stretching Combination Massage": 499,
+        "Underarm Waxing": 199,
+        "Legs Waxing": 549,
+        "Arm Waxing": 349,
+        "Polygel + Classic Pedicure": 1099,
+        "Polygel + Classic Pedicure + Foot Spa": 1369,
+        "Polygel + Classic Pedicure + Foot Spa + Hand & Foot Massage": 1599,
+        "Polygel + Classic Pedicure + Foot Spa + Eyelash Extension or Lift": 1849
+    };
+
+    function updateTotal() {
+        const selectedServices = document.querySelectorAll('input[name="service"]:checked');
+        let total = 0;
+        selectedServices.forEach(checkbox => {
+            const serviceName = checkbox.value;
+            if (servicePrices[serviceName]) {
+                total += servicePrices[serviceName];
+            }
+        });
+        document.getElementById('totalAmount').textContent = `Total: ₱${total}`;
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const date = document.getElementById('date').value;
+        const message = document.getElementById('message').value;
+
+        // Validate phone number: must be exactly 11 digits and start with 09
+        if (phone.length !== 11 || !phone.startsWith('09')) {
+            alert('Phone number must be exactly 11 digits and start with 09.');
+            return; // Prevent submission
+        }
+
+        const selectedServices = [];
+        const serviceCheckboxes = document.querySelectorAll('input[name="service"]:checked');
+        serviceCheckboxes.forEach(checkbox => {
+            selectedServices.push(checkbox.value);
+        });
+
+        let total = 0;
+        selectedServices.forEach(service => {
+            if (servicePrices[service]) {
+                total += servicePrices[service];
+            }
+        });
+        const templateParams = {
+            to_email: email,
+            from_name: name,
+            phone: phone,
+            services: selectedServices.join(', '),
+            date: date,
+            message: message,
+            total: `₱${total}`
+        };
+
+        emailjs.send('service_xmfcze4', 'template_4jaoucr', templateParams)
+            .then(function(response) {
+                console.log('Email sent successfully!', response.status, response.text);
+
+                const bookingRef = ref(database, 'bookings');
+                const newBookingRef = push(bookingRef);
+                set(newBookingRef, {
+                    id: newBookingRef.key,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    services: selectedServices,
+                    date: date,
+                    message: message,
+                    total: total,
+                    phase: 'booking',
+                    status: ''
+                }).then(() => {
+                    window.location.href = 'receipt.html?id=' + newBookingRef.key;
+                }).catch((error) => {
+                    alert('Error saving to database: ' + error.message);
+                });
+            })
+            .catch(function(error) {
+                console.log('Failed to send email:', error);
+                alert('Failed to send email. Please try again.');
+            });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkboxes = document.querySelectorAll('input[name="service"]');
+        checkboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                const label = this.parentElement;
+                if (this.checked) {
+                    label.classList.add('checked');
+                } else {
+                    label.classList.remove('checked');
+                }
+                updateTotal();
+            });
+        });
+
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        dateInput.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            if (selectedDate.getDay() === 0) { // 0 is Sunday
+                alert('Sundays are not available. Please select another date.');
+                this.value = '';
+            }
+        });
+
+        document.getElementById('phone').value = '09';
+
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, ''); // Remove non-digits
+            if (value.length > 11) {
+                value = value.slice(0, 11); // Limit to 11 digits
+            }
+            if (value.length >= 2 && !value.startsWith('09')) {
+                value = '09' + value.slice(2); // Force start with 09
+            } else if (value.length === 1 && value !== '0') {
+                value = '0'; // If first digit not 0, set to 0
+            } else if (value.length === 0) {
+                value = ''; // Allow empty
+            }
+            this.value = value;
+        });
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            document.querySelectorAll('.service-category').forEach(cat => cat.classList.remove('active'));
+            const category = this.getAttribute('data-category');
+            document.getElementById(category).classList.add('active');
+        });
+    });
+</script>
+  </body>
+</html>

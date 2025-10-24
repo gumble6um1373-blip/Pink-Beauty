@@ -1,0 +1,196 @@
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5; /* Light gray background */
+    color: #333; /* Dark gray text */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #000; /* Black */
+    font-weight: bold;
+}
+
+header a {
+    color: #666; /* Medium gray */
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: #000; /* Black on hover */
+}
+
+/* Section Styles */
+.forgot-password {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Form Box Styles */
+.form-box {
+    background: #fff; /* White */
+    border: 1px solid #ddd; /* Light gray border */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle black shadow */
+    padding: 30px;
+    margin-bottom: 20px;
+    width: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.form-box:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Deeper shadow on hover */
+}
+
+.form-box h2 {
+    font-size: 1.5rem;
+    color: #000; /* Black */
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Input Box Styles */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 45px 15px 15px;
+    border: 2px solid #ccc; /* Light gray border */
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background: #fff; /* White */
+    color: #333; /* Dark gray text */
+    transition: border-color 0.3s ease;
+}
+
+.input-box input:focus {
+    border-color: #000; /* Black on focus */
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #666; /* Medium gray */
+    pointer-events: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 0.9rem;
+    color: #000; /* Black */
+    background: #fff; /* White background for label */
+    padding: 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666; /* Medium gray */
+    font-size: 1.2rem;
+}
+
+/* Button Styles */
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: #000; /* Black */
+    color: #fff; /* White */
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: #333; /* Dark gray on hover */
+    transform: scale(1.02);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Message Styles */
+p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #666; /* Medium gray */
+}
+
+p[id*="message"] {
+    font-weight: bold;
+    color: #000; /* Black for emphasis */
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-box {
+        padding: 20px;
+    }
+    
+    .form-box h2 {
+        font-size: 1.3rem;
+    }
+    
+    .input-box input {
+        padding: 12px 40px 12px 12px;
+    }
+    
+    .btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}

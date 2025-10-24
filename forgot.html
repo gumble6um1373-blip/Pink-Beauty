@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="forgot.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Change Password</h1>
+        <a href="index.html">Back</a>
+    </header>
+
+    <section class="forgot-password">
+        <div class="form-box">
+            <h2>Step 1: Verify Your Old Password</h2>
+            <form id="verify-password-form">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                    <input type="email" id="verify-email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" id="old-password" required>
+                    <label>Old Password</label>
+                </div>
+                <button type="submit" class="btn">Verify Password</button>
+            </form>
+            <p id="verification-message"></p>
+        </div>
+
+        <div class="form-box" id="new-password-box" style="display: none;">
+            <h2>Step 2: Create a New Password</h2>
+            <form id="new-password-form">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" id="new-password" required>
+                    <label>New Password</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                    <input type="password" id="confirm-password" required>
+                    <label>Confirm Password</label>
+                </div>
+                <button type="submit" class="btn">Change Password</button>
+            </form>
+            <p id="password-change-message"></p>
+        </div>
+    </section>
+
+    <script type="module">
+        // Import Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, updatePassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDOzQ-uyi640PpJ2InQ4lLEMX6Ee4GiBU",
+            authDomain: "storage-1a013.firebaseapp.com",
+            databaseURL: "https://storage-1a013-default-rtdb.firebaseio.com",
+            projectId: "storage-1a013",
+            storageBucket: "storage-1a013.firebasestorage.app",
+            messagingSenderId: "289053839559",
+            appId: "1:289053839559:web:2be9c45158034592c96ee2",
+            measurementId: "G-B4VBR4WBG8"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Elements
+        const verifyForm = document.getElementById("verify-password-form");
+        const newPasswordBox = document.getElementById("new-password-box");
+        const verificationMessage = document.getElementById("verification-message");
+        const newPasswordForm = document.getElementById("new-password-form");
+        const passwordChangeMessage = document.getElementById("password-change-message");
+
+        let currentUser = null; // To store the authenticated user
+
+        // Step 1: Verify old password by signing in
+        verifyForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const email = document.getElementById("verify-email").value;
+            const oldPassword = document.getElementById("old-password").value;
+
+            signInWithEmailAndPassword(auth, email, oldPassword)
+                .then((userCredential) => {
+                    currentUser = userCredential.user;
+                    verificationMessage.textContent = "Old password verified! Please create a new password.";
+                    newPasswordBox.style.display = "block";
+                })
+                .catch((error) => {
+                    verificationMessage.textContent = "Error: " + error.message;
+                });
+        });
+
+        // Step 2: Update password
+        newPasswordForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const newPassword = document.getElementById("new-password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+
+            if (newPassword === confirmPassword && currentUser) {
+                updatePassword(currentUser, newPassword)
+                    .then(() => {
+                        passwordChangeMessage.textContent = "Password changed successfully!";
+                        // Optionally, redirect to login page
+                        // window.location.href = "index.html";
+                    })
+                    .catch((error) => {
+                        passwordChangeMessage.textContent = "Error: " + error.message;
+                    });
+            } else {
+                passwordChangeMessage.textContent = "Passwords do not match or user not authenticated.";
+            }
+        });
+    </script>
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "GbC-ArTKaubVHbfR0",
+      });
+   })();
+</script>
+</body>
+</html>
